@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ConectaAfasia — Entrenamiento comunicativo aplicado a la afasia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --cream:       #F7F4EE;
+  --cream-dark:  #EDE8DE;
+  --cream-deep:  #DDD6C8;
+  --ink:         #1A1A2E;
+  --ink-mid:     #4A5568;
+  --ink-soft:    #718096;
+  --ink-faint:   #A0AEC0;
+  --border:      rgba(26,26,46,0.1);
+  --border-md:   rgba(26,26,46,0.18);
+  /* infographic palette — used only as accents */
+  --rose:        #C4808A;
+  --rose-lt:     #F0DADE;
+  --lilac:       #9B8BB4;
+  --lilac-lt:    #E4DDEF;
+  --peach:       #D4956A;
+  --peach-lt:    #F5E3D5;
+  --mauve:       #A8789A;
+  --mauve-lt:    #EAD9E6;
+  --sage:        #7A9A80;
+  --sage-lt:     #D8EBD8;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body:    'Plus Jakarta Sans', system-ui, sans-serif;
+  --r: 10px;
+  --r-lg: 18px;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--cream); color: var(--ink); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(247,244,238,0.94); backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--cream-deep);
+  padding: 0 2rem; height: 58px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand { font-family: var(--font-display); font-size: 18px; font-weight: 500; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.nav-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--rose); box-shadow: 13px 0 0 -3px var(--lilac), 24px 0 0 -5px var(--peach); display: inline-block; }
+.nav-links { display: flex; gap: 1.5rem; list-style: none; }
+.nav-links a { font-size: 13px; color: var(--ink-soft); text-decoration: none; font-weight: 500; transition: color 0.18s; }
+.nav-links a:hover { color: var(--rose); }
+
+/* HERO */
+.hero { padding: 90px 2rem 70px; max-width: 900px; margin: 0 auto; text-align: center; }
+.hero-tag { display: inline-flex; align-items: center; gap: 8px; background: var(--rose-lt); color: var(--rose); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 16px; border-radius: 100px; margin-bottom: 2rem; }
+.hero h1 { font-family: var(--font-display); font-size: clamp(38px, 6vw, 66px); font-weight: 300; line-height: 1.1; color: var(--ink); margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+.hero h1 em { font-style: italic; color: var(--rose); }
+.hero-sub { font-size: 17px; color: var(--ink-mid); max-width: 570px; margin: 0 auto 2rem; font-weight: 300; line-height: 1.7; }
+.hero-meta { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+.meta-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); }
+.meta-icon { width: 30px; height: 30px; background: var(--cream-dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.hero-cta { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: var(--cream); padding: 13px 30px; border-radius: 100px; text-decoration: none; font-weight: 500; font-size: 14px; margin-top: 2.5rem; transition: opacity 0.18s, transform 0.15s; }
+.hero-cta:hover { opacity: 0.85; transform: translateY(-1px); }
+
+/* STATS */
+.stats-strip { background: var(--ink); padding: 2.75rem 2rem; }
+.stats-grid { max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0; }
+.stat-item { text-align: center; padding: 0 1.5rem; border-right: 0.5px solid rgba(247,244,238,0.12); }
+.stat-item:last-child { border-right: none; }
+.stat-n { font-family: var(--font-display); font-size: 38px; font-weight: 300; color: var(--cream); line-height: 1; margin-bottom: 5px; }
+.stat-l { font-size: 12px; color: rgba(247,244,238,0.45); font-weight: 300; line-height: 1.5; }
+
+/* SECTION COMMON */
+.sec { padding: 70px 2rem; }
+.sec-inner { max-width: 960px; margin: 0 auto; }
+.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px; }
+.eyebrow::before { content: ''; width: 18px; height: 1px; background: var(--ink-soft); display: inline-block; }
+.sec-title { font-family: var(--font-display); font-size: clamp(26px, 3vw, 38px); font-weight: 300; color: var(--ink); line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 0.75rem; }
+.sec-sub { font-size: 14px; color: var(--ink-mid); font-weight: 300; max-width: 560px; margin-bottom: 2.25rem; line-height: 1.65; }
+
+/* ─── MODULE MENU ─── */
+.mod-menu {
+  display: flex;
+  border: 0.5px solid var(--cream-deep);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--cream-dark);
+}
+.mod-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  border-right: 0.5px solid var(--cream-deep);
+  cursor: pointer;
+  font-family: var(--font-body);
+  padding: 1rem 1rem 0.9rem;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  transition: background 0.18s;
+  position: relative;
+}
+.mod-btn:last-child { border-right: none; }
+.mod-btn:hover:not(.active) { background: rgba(255,255,255,0.55); }
+.mod-btn.active { background: var(--cream); }
+/* top accent bar */
+.mod-btn::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 0; opacity: 0; transition: opacity 0.2s; }
+.mod-btn.active::after { opacity: 1; }
+.mod-btn.m1::after { background: var(--rose); }
+.mod-btn.m2::after { background: var(--lilac); }
+.mod-btn.m3::after { background: var(--peach); }
+.mod-btn.m4::after { background: var(--mauve); }
+.mod-btn.m5::after { background: var(--sage); }
+.mod-btn-num { font-family: var(--font-display); font-size: 11px; font-weight: 300; color: var(--ink-faint); line-height: 1; }
+.mod-btn.active.m1 .mod-btn-num { color: var(--rose); }
+.mod-btn.active.m2 .mod-btn-num { color: var(--lilac); }
+.mod-btn.active.m3 .mod-btn-num { color: var(--peach); }
+.mod-btn.active.m4 .mod-btn-num { color: var(--mauve); }
+.mod-btn.active.m5 .mod-btn-num { color: var(--sage); }
+.mod-btn-title { font-size: 12px; font-weight: 500; color: var(--ink-soft); text-align: left; line-height: 1.35; }
+.mod-btn.active .mod-btn-title { color: var(--ink); }
+.mod-btn-dot { width: 7px; height: 7px; border-radius: 50%; margin-top: 2px; opacity: 0.35; }
+.mod-btn.active .mod-btn-dot { opacity: 1; }
+
+/* PANELS */
+.mod-panels { padding: 0 2rem 70px; }
+.mod-panels-inner { max-width: 960px; margin: 0 auto; }
+.mod-panel { display: none; padding-top: 2rem; }
+.mod-panel.active { display: block; }
+
+.panel-head {
+  display: flex; align-items: flex-start; gap: 1.25rem;
+  padding: 1.75rem; border-radius: var(--r-lg);
+  margin-bottom: 1.25rem;
+}
+.panel-circle { width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.panel-circle span { font-family: var(--font-display); font-size: 22px; font-weight: 300; color: white; }
+.panel-mod-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+.panel-title { font-family: var(--font-display); font-size: 20px; font-weight: 300; color: var(--ink); line-height: 1.2; margin-bottom: 5px; }
+.panel-desc { font-size: 13.5px; color: var(--ink-mid); font-weight: 300; line-height: 1.65; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 620px) { .two-col { grid-template-columns: 1fr; } }
+.card { background: white; border-radius: var(--r); border: 0.5px solid var(--cream-deep); padding: 1.3rem 1.4rem; }
+.card-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.85rem; }
+.topic-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.topic-list li { font-size: 13.5px; color: var(--ink-mid); font-weight: 300; line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
+.tdot { width: 5px; height: 5px; border-radius: 50%; margin-top: 8px; flex-shrink: 0; }
+.obj-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.obj-list li { font-size: 13.5px; color: var(--ink-mid); font-weight: 300; line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
+.obj-list li::before { content: '→'; font-size: 11px; color: var(--ink-faint); margin-top: 4px; flex-shrink: 0; }
+.highlight-box { border-radius: var(--r); padding: 1rem 1.1rem; margin-top: 1rem; }
+.hl-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 5px; }
+.hl-text { font-size: 13px; color: var(--ink-mid); font-weight: 300; font-style: italic; line-height: 1.65; }
+
+/* CONVERSATION */
+.conv-section { background: var(--ink); padding: 70px 2rem; }
+.conv-inner { max-width: 820px; margin: 0 auto; }
+.conv-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(247,244,238,0.38); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px; }
+.conv-eyebrow::before { content: ''; width: 18px; height: 1px; background: rgba(247,244,238,0.25); display: inline-block; }
+.conv-title { font-family: var(--font-display); font-size: clamp(24px, 3vw, 34px); font-weight: 300; color: var(--cream); letter-spacing: -0.01em; margin-bottom: 0.5rem; }
+.conv-sub { font-size: 14px; color: rgba(247,244,238,0.45); font-weight: 300; margin-bottom: 2rem; }
+.spills { display: flex; gap: 8px; margin-bottom: 2rem; flex-wrap: wrap; }
+.spill { background: rgba(247,244,238,0.07); border: 0.5px solid rgba(247,244,238,0.16); color: rgba(247,244,238,0.55); padding: 7px 16px; border-radius: 100px; font-family: var(--font-body); font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.18s; }
+.spill.s1.active { background: var(--rose-lt); border-color: var(--rose); color: var(--rose); }
+.spill.s2.active { background: var(--peach-lt); border-color: var(--peach); color: var(--peach); }
+.spill.s3.active { background: var(--lilac-lt); border-color: var(--lilac); color: var(--lilac); }
+.conv-panel { display: none; flex-direction: column; gap: 12px; }
+.conv-panel.active { display: flex; }
+.cbub { max-width: 74%; padding: 12px 17px; border-radius: 18px; font-size: 14px; line-height: 1.55; }
+.cbub-par { background: rgba(247,244,238,0.08); border: 0.5px solid rgba(247,244,238,0.14); color: rgba(247,244,238,0.88); border-radius: 18px 18px 18px 4px; align-self: flex-start; }
+.cbub-afa { color: var(--ink); border-radius: 18px 18px 4px 18px; align-self: flex-end; }
+.cbub-afa.r { background: var(--rose-lt); }
+.cbub-afa.p { background: var(--peach-lt); }
+.cbub-afa.l { background: var(--lilac-lt); }
+.spkr { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 5px; }
+.spkr-par { color: rgba(247,244,238,0.38); }
+.spkr-afa { color: var(--ink-soft); }
+.stag { display: inline-block; margin-top: 6px; font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 9px; border-radius: 100px; }
+.stag-r { background: rgba(196,128,138,0.22); color: var(--rose); }
+.stag-p { background: rgba(212,149,106,0.22); color: var(--peach); }
+.stag-l { background: rgba(155,139,180,0.22); color: var(--lilac); }
+
+/* STRATEGIES */
+.strats-sec { background: white; padding: 70px 2rem; }
+.strats-inner { max-width: 960px; margin: 0 auto; }
+.strats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1px; background: var(--cream-deep); border-radius: var(--r-lg); overflow: hidden; border: 0.5px solid var(--cream-deep); }
+.sg { background: white; padding: 1.6rem; }
+.sg-ico { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 17px; margin-bottom: 0.9rem; }
+.sg-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sg-desc { font-size: 13px; color: var(--ink-mid); font-weight: 300; line-height: 1.6; }
+.sg-exs { margin-top: 10px; display: flex; flex-direction: column; gap: 5px; }
+.sg-ex { font-size: 12px; color: var(--ink-soft); padding-left: 10px; border-left: 1.5px solid var(--cream-deep); font-style: italic; line-height: 1.45; }
+
+/* CIF */
+.cif-sec { padding: 70px 2rem; background: var(--cream-dark); }
+.cif-inner { max-width: 960px; margin: 0 auto; }
+.cif-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; }
+@media (max-width: 640px) { .cif-grid { grid-template-columns: 1fr 1fr; } }
+.cif-c { border-radius: var(--r); padding: 1.3rem; border: 0.5px solid transparent; }
+.cif-num { font-family: var(--font-display); font-size: 26px; font-weight: 300; line-height: 1; margin-bottom: 7px; }
+.cif-lbl { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 5px; }
+.cif-txt { font-size: 12.5px; font-weight: 300; color: var(--ink-mid); font-style: italic; line-height: 1.55; }
+.cif-q { background: white; border-radius: var(--r); border: 0.5px solid var(--cream-deep); padding: 1.4rem; margin-top: 1rem; display: flex; gap: 1rem; align-items: flex-start; }
+.cif-qm { font-family: var(--font-display); font-size: 38px; color: var(--rose); line-height: 1; flex-shrink: 0; margin-top: -4px; }
+.cif-qt { font-size: 13.5px; font-weight: 300; color: var(--ink-mid); line-height: 1.7; }
+.cif-qc { font-size: 11px; color: var(--ink-faint); margin-top: 5px; }
+
+/* GLOSSARY */
+.glos-sec { padding: 70px 2rem; }
+.glos-inner { max-width: 960px; margin: 0 auto; }
+.glos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.75rem; }
+.gi { background: white; border-radius: var(--r); border: 0.5px solid var(--cream-deep); padding: 1rem 1.1rem; transition: border-color 0.18s, box-shadow 0.18s; }
+.gi:hover { border-color: var(--rose); }
+.gi-t { font-family: var(--font-display); font-size: 15px; font-weight: 300; color: var(--ink); margin-bottom: 3px; }
+.gi-d { font-size: 13px; font-weight: 300; color: var(--ink-mid); line-height: 1.55; }
+
+/* QUIZ */
+.quiz-sec { padding: 70px 2rem; background: var(--cream-dark); }
+.quiz-inner { max-width: 680px; margin: 0 auto; }
+.qcard { background: var(--cream); border-radius: var(--r-lg); border: 0.5px solid var(--cream-deep); padding: 2.25rem 2.5rem; }
+.qprog { display: flex; gap: 5px; margin-bottom: 1.75rem; }
+.qpd { height: 3px; flex: 1; border-radius: 2px; background: var(--cream-deep); }
+.qpd.done { background: var(--rose); }
+.qpd.cur  { background: rgba(196,128,138,0.5); }
+.qnum { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 0.6rem; }
+.qtxt { font-family: var(--font-display); font-size: 19px; font-weight: 300; color: var(--ink); line-height: 1.45; margin-bottom: 1.6rem; }
+.qopts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.25rem; }
+.qopt { background: white; border: 0.5px solid var(--cream-deep); border-radius: var(--r); padding: 12px 15px; text-align: left; font-family: var(--font-body); font-size: 13.5px; font-weight: 300; color: var(--ink-mid); cursor: pointer; line-height: 1.5; transition: all 0.16s; }
+.qopt:hover { background: var(--rose-lt); border-color: var(--rose); color: var(--ink); }
+.qopt.ok  { background: #EAF5ED; border-color: #7ABB8A; color: #2D6E3A; }
+.qopt.bad { background: var(--rose-lt); border-color: var(--rose); color: #7A2A32; }
+.qopt:disabled { cursor: default; }
+.qfb { border-radius: var(--r); padding: 11px 14px; font-size: 13px; font-weight: 300; line-height: 1.6; display: none; }
+.qfb.show { display: block; }
+.qfb.ok  { background: #EAF5ED; color: #2D6E3A; }
+.qfb.bad { background: var(--rose-lt); color: #7A2A32; }
+.qnav { display: flex; align-items: center; justify-content: space-between; margin-top: 1.4rem; }
+.qbtn { background: var(--ink); color: var(--cream); border: none; padding: 10px 22px; border-radius: 100px; font-family: var(--font-body); font-size: 13px; font-weight: 500; cursor: pointer; transition: opacity 0.16s; }
+.qbtn:hover { opacity: 0.85; }
+.qbtn:disabled { opacity: 0.3; cursor: default; }
+.qsc { font-size: 12px; color: var(--ink-soft); }
+.sf { text-align: center; padding: 3rem 0; display: none; }
+.sf.show { display: block; }
+.sfn { font-family: var(--font-display); font-size: 64px; font-weight: 300; color: var(--rose); line-height: 1; margin-bottom: 0.5rem; }
+.sfm { font-size: 16px; font-weight: 300; color: var(--ink-mid); margin-bottom: 1.5rem; }
+
+/* FOOTER */
+footer { background: var(--ink); padding: 3rem 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+.ft-brand { font-family: var(--font-display); font-size: 22px; font-weight: 300; color: var(--cream); }
+.ft-info { font-size: 12px; color: rgba(247,244,238,0.35); line-height: 1.65; }
+
+/* PAGE MANAGEMENT */
+.page { display: none; }
+.page.active { display: block; }
+
+/* LEARNING PATH */
+.path-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 2.5rem; }
+.path-card { background: white; border-radius: var(--r); border: 0.5px solid var(--cream-deep); padding: 1.2rem; }
+.path-num { font-family: var(--font-display); font-size: 20px; font-weight: 300; margin-bottom: 0.5rem; }
+.path-num.m1 { color: var(--rose); }
+.path-num.m2 { color: var(--lilac); }
+.path-num.m3 { color: var(--peach); }
+.path-num.m4 { color: var(--mauve); }
+.path-num.m5 { color: var(--sage); }
+.path-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 0.4rem; line-height: 1.3; }
+.path-desc { font-size: 12px; color: var(--ink-soft); font-weight: 300; line-height: 1.5; }
+
+/* LEARNING LINE */
+.learning-line { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 2rem 0; padding: 2rem 1.5rem; background: var(--cream-dark); border-radius: var(--r-lg); }
+.line-item { flex: 1; text-align: center; padding: 0; position: relative; display: flex; flex-direction: column; align-items: center; }
+.line-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--cream-deep); margin: 0 auto 0.75rem; }
+.line-item.m1 .line-dot { background: var(--rose); }
+.line-item.m2 .line-dot { background: var(--lilac); }
+.line-item.m3 .line-dot { background: var(--peach); }
+.line-item.m4 .line-dot { background: var(--mauve); }
+.line-item.m5 .line-dot { background: var(--sage); }
+.line-label { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); line-height: 1.2; }
+.line-name { font-size: 13px; font-weight: 500; color: var(--ink); margin-top: 0.25rem; line-height: 1.2; }
+.line-connector { display: none; }
+.line-item:last-child .line-connector { display: none; }
+
+@media (max-width: 640px) {
+  .mod-menu { flex-wrap: wrap; border-radius: var(--r); }
+  .mod-btn { min-width: 50%; border-bottom: 0.5px solid var(--cream-deep); }
+  nav { padding: 0 1rem; }
+  .nav-links { display: none; }
+  .hero, .sec, .conv-section, .strats-sec, .cif-sec, .glos-sec, .quiz-sec, .mod-panels { padding-left: 1rem; padding-right: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand"><span class="nav-dot"></span>&nbsp; ConectaAfasia</a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')">Inicio</a></li>
+    <li><a href="#" onclick="showPage('m0')">Módulo 1</a></li>
+    <li><a href="#" onclick="showPage('m1')">Módulo 2</a></li>
+    <li><a href="#" onclick="showPage('m2')">Módulo 3</a></li>
+    <li><a href="#" onclick="showPage('m3')">Módulo 4</a></li>
+    <li><a href="#" onclick="showPage('m4')">Módulo 5</a></li>
+    <li><a href="#" onclick="showPage('quiz')">Autoevaluación</a></li>
+    <li><a href="#" onclick="showPage('glossary')">Glosario</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero page active" id="home-section">
+  <div class="hero-tag">● Programa de formación para fonoaudiólogos</div>
+  <h1>Conecta<em>Afasia</em><br>Entrenamiento de Pares<br>Comunicativos</h1>
+  <p class="hero-sub">Cinco módulos secuenciales para capacitar a fonoaudiólogos colombianos en la implementación del EPC como enfoque de intervención en afasia, con respaldo en evidencia científica internacional.</p>
+  <div class="hero-meta">
+    <div class="meta-item"><div class="meta-icon">📚</div>5 módulos</div>
+    <div class="meta-item"><div class="meta-icon">🌎</div>Contexto colombiano</div>
+    <div class="meta-item"><div class="meta-icon">🔬</div>Basado en evidencia</div>
+    <div class="meta-item"><div class="meta-icon">🗣️</div>Español</div>
+  </div>
+  
+  <!-- LEARNING LINE -->
+  <div class="learning-line" style="margin: 2.5rem 0 2.5rem 0; max-width: 600px; margin-left: auto; margin-right: auto;">
+    <div class="line-item m1">
+      <div class="line-dot"></div>
+      <div class="line-label">Módulo 01</div>
+      <div class="line-name">Fundamentos</div>
+    </div>
+    <div class="line-item m2">
+      <div class="line-dot"></div>
+      <div class="line-label">Módulo 02</div>
+      <div class="line-name">Principios</div>
+    </div>
+    <div class="line-item m3">
+      <div class="line-dot"></div>
+      <div class="line-label">Módulo 03</div>
+      <div class="line-name">Estrategias</div>
+    </div>
+    <div class="line-item m4">
+      <div class="line-dot"></div>
+      <div class="line-label">Módulo 04</div>
+      <div class="line-name">Entrenador</div>
+    </div>
+    <div class="line-item m5">
+      <div class="line-dot"></div>
+      <div class="line-label">Módulo 05</div>
+      <div class="line-name">Práctica</div>
+    </div>
+  </div>
+  
+  <a href="#" onclick="showPage('m0')" class="hero-cta">Explorar el programa ↓</a>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip page active" id="home-section">
+  <div class="stats-grid">
+    <div class="stat-item"><div class="stat-n">15M</div><div class="stat-l">personas con ACV<br>al año en el mundo</div></div>
+    <div class="stat-item"><div class="stat-n">⅓</div><div class="stat-l">de sobrevivientes<br>desarrolla afasia</div></div>
+    <div class="stat-item"><div class="stat-n">1.31</div><div class="stat-l">casos ACV por cada<br>1000 hab. en Colombia</div></div>
+    <div class="stat-item"><div class="stat-n">4+</div><div class="stat-l">revisiones sistemáticas<br>respaldan el EPC</div></div>
+  </div>
+</div>
+
+<!-- MÓDULOS -->
+<section class="sec page active" id="home-section">
+  <div class="sec-inner">
+    <p class="eyebrow">Ruta de aprendizaje</p>
+    <h2 class="sec-title">Tu camino en ConectaAfasia</h2>
+    <p class="sec-sub">Una secuencia de 5 módulos progresivos diseñados para capacitarte en el Entrenamiento de Pares Comunicativos.</p>
+    
+    <!-- LEARNING LINE -->
+    <div class="learning-line">
+      <div class="line-item m1">
+        <div class="line-dot"></div>
+        <div class="line-label">Módulo 01</div>
+        <div class="line-name">Fundamentos</div>
+      </div>
+      <div class="line-item m2">
+        <div class="line-dot"></div>
+        <div class="line-label">Módulo 02</div>
+        <div class="line-name">Principios</div>
+      </div>
+      <div class="line-item m3">
+        <div class="line-dot"></div>
+        <div class="line-label">Módulo 03</div>
+        <div class="line-name">Estrategias</div>
+      </div>
+      <div class="line-item m4">
+        <div class="line-dot"></div>
+        <div class="line-label">Módulo 04</div>
+        <div class="line-name">Entrenador</div>
+      </div>
+      <div class="line-item m5">
+        <div class="line-dot"></div>
+        <div class="line-label">Módulo 05</div>
+        <div class="line-name">Práctica</div>
+      </div>
+    </div>
+
+    <p class="eyebrow">Selecciona un módulo</p>
+    <h2 class="sec-title">Cinco módulos secuenciales</h2>
+    <p class="sec-sub">Seleccione un módulo para explorar sus contenidos. Deben cursarse en orden.</p>
+
+    <div class="mod-menu">
+      <button class="mod-btn m1 active" onclick="showMod(0,this)">
+        <span class="mod-btn-num">Módulo 01</span>
+        <span class="mod-btn-title">Fundamentos teóricos y clínicos</span>
+        <span class="mod-btn-dot" style="background:var(--rose);"></span>
+      </button>
+      <button class="mod-btn m2" onclick="showMod(1,this)">
+        <span class="mod-btn-num">Módulo 02</span>
+        <span class="mod-btn-title">Principios de la interacción</span>
+        <span class="mod-btn-dot" style="background:var(--lilac);"></span>
+      </button>
+      <button class="mod-btn m3" onclick="showMod(2,this)">
+        <span class="mod-btn-num">Módulo 03</span>
+        <span class="mod-btn-title">Estrategias de comunicación</span>
+        <span class="mod-btn-dot" style="background:var(--peach);"></span>
+      </button>
+      <button class="mod-btn m4" onclick="showMod(3,this)">
+        <span class="mod-btn-num">Módulo 04</span>
+        <span class="mod-btn-title">Entrenando al entrenador</span>
+        <span class="mod-btn-dot" style="background:var(--mauve);"></span>
+      </button>
+      <button class="mod-btn m5" onclick="showMod(4,this)">
+        <span class="mod-btn-num">Módulo 05</span>
+        <span class="mod-btn-title">Práctica clínica</span>
+        <span class="mod-btn-dot" style="background:var(--sage);"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- PANELS -->
+<div class="mod-panels page" id="m0-section">
+  <div class="mod-panels-inner">
+    <div class="mod-panel active" id="mp0">
+      <div class="panel-head" style="background:var(--rose-lt);border:0.5px solid rgba(196,128,138,0.3);">
+        <div class="panel-circle" style="background:var(--rose);"><span>01</span></div>
+        <div>
+          <p class="panel-mod-label" style="color:var(--rose);">Módulo 1 · 4 temas</p>
+          <h3 class="panel-title">Fundamentos teóricos y clínicos del EPC</h3>
+          <p class="panel-desc">Comprende el origen del EPC, su base científica internacional y los desafíos de implementación en Colombia.</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <p class="card-label" style="color:var(--rose);">Contenidos</p>
+          <ul class="topic-list">
+            <li><span class="tdot" style="background:var(--rose);"></span>Conocimiento previo: ¿Qué es la afasia? Tipos fluentes y no fluentes</li>
+            <li><span class="tdot" style="background:var(--rose);"></span>Generalidades del EPC — definición, propósito y quién puede ser par comunicativo</li>
+            <li><span class="tdot" style="background:var(--rose);"></span>Guías de práctica clínica internacionales (Australia, Países Bajos, UK, EE.UU.)</li>
+            <li><span class="tdot" style="background:var(--rose);"></span>Revisiones sistemáticas: Simmons-Mackie et al. (2010, 2016), Cherney et al. (2013), Cruice et al. (2018)</li>
+            <li><span class="tdot" style="background:var(--rose);"></span>Adaptaciones del EPC: Finlandia, Países Bajos, China, Francia, Brasil/Portugal, España</li>
+            <li><span class="tdot" style="background:var(--rose);"></span>CIF y afasia — caso Agustín como ejemplo integrado</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p class="card-label" style="color:var(--rose);">Objetivos</p>
+          <ul class="obj-list">
+            <li>Definir el EPC y describir su propósito en rehabilitación</li>
+            <li>Reconocer guías de práctica clínica internacionales para afasia</li>
+            <li>Identificar resultados de revisiones sistemáticas sobre EPC</li>
+            <li>Identificar desafíos de implementación en contextos hispanohablantes</li>
+            <li>Comprender el marco CIF aplicado a la afasia</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 2 -->
+<div class="mod-panels page" id="m1-section">
+  <div class="mod-panels-inner">
+    <div class="mod-panel active" id="mp1">
+      <div class="panel-head" style="background:var(--lilac-lt);border:0.5px solid rgba(155,139,180,0.3);">
+        <div class="panel-circle" style="background:var(--lilac);"><span>02</span></div>
+        <div>
+          <p class="panel-mod-label" style="color:var(--lilac);">Módulo 2 · 3 temas</p>
+          <h3 class="panel-title">Principios de la interacción</h3>
+          <p class="panel-desc">Los dos principios fundamentales del EPC: reconocer y revelar la competencia comunicativa de la persona con afasia.</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <p class="card-label" style="color:var(--lilac);">Contenidos</p>
+          <ul class="topic-list">
+            <li><span class="tdot" style="background:var(--lilac);"></span>Reconocer la competencia — explícita e implícitamente (Kagan, 1998)</li>
+            <li><span class="tdot" style="background:var(--lilac);"></span>Revelar la competencia — estrategias ENTRADA, SALIDA y VERIFICACIÓN</li>
+            <li><span class="tdot" style="background:var(--lilac);"></span>Criterios de observación y rol del par comunicativo</li>
+            <li><span class="tdot" style="background:var(--lilac);"></span>Participación de la persona con afasia en la conversación</li>
+            <li><span class="tdot" style="background:var(--lilac);"></span>Efectividad y calidad de estrategias — cantidad ≠ efectividad</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p class="card-label" style="color:var(--lilac);">Objetivos</p>
+          <ul class="obj-list">
+            <li>Diferenciar reconocer competencia vs. revelar competencia</li>
+            <li>Analizar interacciones y evaluar la aplicación de principios EPC</li>
+            <li>Comprender que la calidad supera a la cantidad en estrategias</li>
+          </ul>
+          <div class="highlight-box" style="background:var(--lilac-lt);">
+            <p class="hl-label" style="color:var(--lilac);">Concepto clave</p>
+            <p class="hl-text">"La persona con afasia ya posee competencias. La tarea del par es generar condiciones para que se hagan visibles."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 3 -->
+<div class="mod-panels page" id="m2-section">
+  <div class="mod-panels-inner">
+    <div class="mod-panel active" id="mp2">
+      <div class="panel-head" style="background:var(--peach-lt);border:0.5px solid rgba(212,149,106,0.3);">
+        <div class="panel-circle" style="background:var(--peach);"><span>03</span></div>
+        <div>
+          <p class="panel-mod-label" style="color:var(--peach);">Módulo 3 · 3 temas</p>
+          <h3 class="panel-title">Estrategias de comunicación</h3>
+          <p class="panel-desc">El repertorio completo de estrategias gestuales, verbales, visuales y contextuales del EPC.</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <p class="card-label" style="color:var(--peach);">Contenidos</p>
+          <ul class="topic-list">
+            <li><span class="tdot" style="background:var(--peach);"></span>Estrategias gestuales: uso de gestos y señalamiento</li>
+            <li><span class="tdot" style="background:var(--peach);"></span>Estrategias verbales: simplificación, velocidad, pausas, énfasis</li>
+            <li><span class="tdot" style="background:var(--peach);"></span>Estrategias visuales: palabras clave escritas, dibujos, pictogramas</li>
+            <li><span class="tdot" style="background:var(--peach);"></span>Estrategias contextuales: ambiente, iluminación, distractores</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p class="card-label" style="color:var(--peach);">Objetivos</p>
+          <ul class="obj-list">
+            <li>Describir las estrategias del EPC por categoría</li>
+            <li>Seleccionar estrategias apropiadas según la situación</li>
+            <li>Aplicar criterios de calidad en su implementación</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 4 -->
+<div class="mod-panels page" id="m3-section">
+  <div class="mod-panels-inner">
+    <div class="mod-panel active" id="mp3">
+      <div class="panel-head" style="background:var(--mauve-lt);border:0.5px solid rgba(168,120,154,0.3);">
+        <div class="panel-circle" style="background:var(--mauve);"><span>04</span></div>
+        <div>
+          <p class="panel-mod-label" style="color:var(--mauve);">Módulo 4 · 3 temas</p>
+          <h3 class="panel-title">Entrenando al entrenador</h3>
+          <p class="panel-desc">El fonoaudiólogo como formador de pares comunicativos: familias, cuidadores y profesionales de la salud.</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <p class="card-label" style="color:var(--mauve);">Contenidos</p>
+          <ul class="topic-list">
+            <li><span class="tdot" style="background:var(--mauve);"></span>¿Qué necesita saber un par comunicativo sobre la afasia?</li>
+            <li><span class="tdot" style="background:var(--mauve);"></span>¿Qué es el EPC y cómo funciona? — explicación adaptada al par</li>
+            <li><span class="tdot" style="background:var(--mauve);"></span>Estrategias del EPC para la comunicación cotidiana</li>
+            <li><span class="tdot" style="background:var(--mauve);"></span>Cantidad vs. calidad en el uso de estrategias</li>
+            <li><span class="tdot" style="background:var(--mauve);"></span>Señales de progreso comunicativo en la persona con afasia</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p class="card-label" style="color:var(--mauve);">Objetivos</p>
+          <ul class="obj-list">
+            <li>Preparar al fonoaudiólogo para entrenar pares comunicativos</li>
+            <li>Transferir conocimiento y estrategias al entorno cotidiano</li>
+            <li>Identificar señales de progreso comunicativo</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 5 -->
+<div class="mod-panels page" id="m4-section">
+  <div class="mod-panels-inner">
+    <div class="mod-panel active" id="mp4">
+      <div class="panel-head" style="background:var(--sage-lt);border:0.5px solid rgba(122,154,128,0.3);">
+        <div class="panel-circle" style="background:var(--sage);"><span>05</span></div>
+        <div>
+          <p class="panel-mod-label" style="color:var(--sage);">Módulo 5 · 4 prácticas</p>
+          <h3 class="panel-title">Práctica clínica</h3>
+          <p class="panel-desc">Consolidación de aprendizajes mediante aplicación clínica. Los contenidos teóricos se materializan en escenarios de intervención.</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <p class="card-label" style="color:var(--sage);">Prácticas</p>
+          <ul class="topic-list">
+            <li><span class="tdot" style="background:var(--sage);"></span>Práctica 1 — Aplicación de principios de interacción</li>
+            <li><span class="tdot" style="background:var(--sage);"></span>Práctica 2 — Estrategias de comunicación en contexto clínico</li>
+            <li><span class="tdot" style="background:var(--sage);"></span>Práctica 3 — Entrenamiento de pares comunicativos</li>
+            <li><span class="tdot" style="background:var(--sage);"></span>Práctica 4 — Integración y evaluación clínica</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p class="card-label" style="color:var(--sage);">Objetivo</p>
+          <ul class="obj-list">
+            <li>Aplicar de forma integrada los contenidos del programa en escenarios clínicos reales o simulados</li>
+            <li>Consolidar las competencias adquiridas en los módulos anteriores</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CONVERSACIÓN (Module 2) -->
+<section class="conv-section page" id="m1-conv">
+  <div class="conv-inner">
+    <p class="conv-eyebrow">Módulo 2 — En la práctica</p>
+    <h2 class="conv-title">Las estrategias en una conversación real</h2>
+    <p class="conv-sub">Explore los tres tipos de estrategias con ejemplos conversacionales.</p>
+    <div class="spills">
+      <button class="spill s1 active" onclick="showConv('e',this)">Entrada — facilitar comprensión</button>
+      <button class="spill s2" onclick="showConv('s',this)">Salida — facilitar expresión</button>
+      <button class="spill s3" onclick="showConv('v',this)">Verificar — confirmar el mensaje</button>
+    </div>
+    <div id="cpe" class="conv-panel active">
+      <div class="cbub cbub-par"><div class="spkr spkr-par">Par comunicativo</div>Vamos al médico.<br>¿Hoy a las 3:00 pm?<br><span class="stag stag-r">Frases cortas</span></div>
+      <div class="cbub cbub-afa r"><div class="spkr spkr-afa">Persona con afasia</div>Sí… médico</div>
+      <div class="cbub cbub-par"><div class="spkr spkr-par">Par comunicativo</div><em>[Escribe: MÉDICO — 3PM — HOY]</em><br>Aquí está el horario, ¿lo ves?<br><span class="stag stag-r">Palabras clave escritas</span></div>
+      <div class="cbub cbub-afa r"><div class="spkr spkr-afa">Persona con afasia</div>Sí. [Asiente]</div>
+    </div>
+    <div id="cps" class="conv-panel">
+      <div class="cbub cbub-par"><div class="spkr spkr-par">Par comunicativo</div>¿Qué quieres tomar?<br>¿Café… o tinto?<br><span class="stag stag-p">Opciones múltiples</span></div>
+      <div class="cbub cbub-afa p"><div class="spkr spkr-afa">Persona con afasia</div>Tinto… [señala la taza]</div>
+      <div class="cbub cbub-par"><div class="spkr spkr-par">Par comunicativo</div>¿Con azúcar? Sí o no.<br><span class="stag stag-p">Pregunta de sí/no · Pausa</span></div>
+      <div class="cbub cbub-afa p"><div class="spkr spkr-afa">Persona con afasia</div>No. [Gesto negativo]</div>
+    </div>
+    <div id="cpv" class="conv-panel">
+      <div class="cbub cbub-afa l"><div class="spkr spkr-afa">Persona con afasia</div>Hija… mañana… llama</div>
+      <div class="cbub cbub-par"><div class="spkr spkr-par">Par comunicativo</div>Entiendo. ¿Quieres que<br>mañana llame tu hija?<br><span class="stag stag-l">Reflexión — repetir lo entendido</span></div>
+      <div class="cbub cbub-afa l"><div class="spkr spkr-afa">Persona con afasia</div>¡Sí! [Asiente con fuerza]</div>
+      <div class="cbub cbub-par"><div class="spkr spkr-par">Par comunicativo</div>Perfecto. Tu hija llamará mañana.<br>Yo le aviso esta noche.<br><span class="stag stag-l">Expandir — completar el mensaje</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTRATEGIAS -->
+<section class="strats-sec page" id="m2-strats">
+  <div class="strats-inner">
+    <p class="eyebrow">Módulo 3</p>
+    <h2 class="sec-title">Estrategias por categoría</h2>
+    <p class="sec-sub">Cada categoría apoya un aspecto diferente de la interacción comunicativa.</p>
+    <div class="strats-grid">
+      <div class="sg"><div class="sg-ico" style="background:var(--rose-lt);">🤲</div><div class="sg-title">Gestuales</div><div class="sg-desc">Reforzar el mensaje con movimientos coherentes y señalamiento.</div><div class="sg-exs"><div class="sg-ex">Pulgar arriba/abajo para preguntar si algo gustó</div><div class="sg-ex">Señalar la taza: "¿quieres café?"</div></div></div>
+      <div class="sg"><div class="sg-ico" style="background:var(--lilac-lt);">💬</div><div class="sg-title">Verbales</div><div class="sg-desc">Ajustar ritmo, simplicidad, pausas y énfasis para facilitar el procesamiento.</div><div class="sg-exs"><div class="sg-ex">"Vamos al médico. A las 3:00." (frases cortas)</div><div class="sg-ex">Énfasis en la palabra clave del mensaje</div></div></div>
+      <div class="sg"><div class="sg-ico" style="background:var(--peach-lt);">✏️</div><div class="sg-title">Visuales</div><div class="sg-desc">Palabras clave escritas, dibujos, pictogramas y hojas Sí / No / Otro.</div><div class="sg-exs"><div class="sg-ex">Escribir: DOCTOR — 3PM mientras se habla</div><div class="sg-ex">Dibujo simple de un reloj para la cita</div></div></div>
+      <div class="sg"><div class="sg-ico" style="background:var(--mauve-lt);">🔇</div><div class="sg-title">Contextuales</div><div class="sg-desc">Adaptar el entorno físico para reducir barreras y favorecer la participación.</div><div class="sg-exs"><div class="sg-ex">Apagar el televisor durante la conversación</div><div class="sg-ex">Buena iluminación, contacto visual de frente</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CIF -->
+<section class="cif-sec page" id="m0-cif">
+  <div class="cif-inner">
+    <p class="eyebrow">Marco conceptual</p>
+    <h2 class="sec-title">La afasia desde la CIF</h2>
+    <p class="sec-sub">La Clasificación Internacional del Funcionamiento (OMS, 2001) permite comprender el impacto integral de la afasia.</p>
+    <div class="cif-grid">
+      <div class="cif-c" style="background:var(--rose-lt);border-color:rgba(196,128,138,0.3);"><div class="cif-num" style="color:var(--rose);">①</div><div class="cif-lbl" style="color:var(--rose);">Funciones corporales</div><div class="cif-txt">Daño cerebral (ej. hemisferio izquierdo), hemiparesia y alteraciones del lenguaje</div></div>
+      <div class="cif-c" style="background:var(--peach-lt);border-color:rgba(212,149,106,0.3);"><div class="cif-num" style="color:var(--peach);">②</div><div class="cif-lbl" style="color:var(--peach);">Actividad</div><div class="cif-txt">Dificultad para hablar, leer, escribir o usar el lenguaje de forma funcional</div></div>
+      <div class="cif-c" style="background:var(--lilac-lt);border-color:rgba(155,139,180,0.3);"><div class="cif-num" style="color:var(--lilac);">③</div><div class="cif-lbl" style="color:var(--lilac);">Participación</div><div class="cif-txt">Menor presencia en reuniones familiares, decisiones médicas o actividades sociales</div></div>
+      <div class="cif-c" style="background:var(--mauve-lt);border-color:rgba(168,120,154,0.3);"><div class="cif-num" style="color:var(--mauve);">④</div><div class="cif-lbl" style="color:var(--mauve);">Factores contextuales</div><div class="cif-txt">Actitudes de los interlocutores y barreras comunicativas del entorno</div></div>
+    </div>
+    <div class="cif-q">
+      <span class="cif-qm">"</span>
+      <div><p class="cif-qt">El señor Agustín desarrolló afasia por daño cerebral en el hemisferio izquierdo (función corporal), lo que limitó su capacidad para hablar y escribir (actividad). Participa menos en reuniones y tiene dificultades para tomar decisiones sobre su salud (participación). Sus familiares, sin comprensión del trastorno, le hablan en entornos ruidosos sin darle tiempo para responder (factores ambientales). El rol del par comunicativo será fundamental para apoyar su calidad de vida.</p><p class="cif-qc">Caso de Agustín — ejemplo integrado CIF en afasia · Módulo 1</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOSARIO -->
+<section class="glos-sec page" id="glossary-section">
+  <div class="glos-inner">
+    <p class="eyebrow">Módulo 1 — Vocabulario clínico</p>
+    <h2 class="sec-title">Glosario de términos</h2>
+    <p class="sec-sub">Términos clave para comprender la afasia y el entrenamiento de pares comunicativos.</p>
+    <div class="glos-grid">
+      <div class="gi"><div class="gi-t">Anomia</div><div class="gi-d">Dificultad para acceder o evocar las palabras correctas al hablar o escribir.</div></div>
+      <div class="gi"><div class="gi-t">Afasia fluente</div><div class="gi-d">Producción verbal mantenida con prosodia conservada, pero con parafasias, circunloquios o neologismos.</div></div>
+      <div class="gi"><div class="gi-t">Afasia no fluente</div><div class="gi-d">Producción verbal reducida, lenta y laboriosa. Agramatismo y habla telegráfica. Comprensión relativamente preservada.</div></div>
+      <div class="gi"><div class="gi-t">Parafasia fonémica</div><div class="gi-d">Sustitución de sonidos manteniendo semejanza con la palabra objetivo. Ej: "telono" por "teléfono".</div></div>
+      <div class="gi"><div class="gi-t">Parafasia semántica</div><div class="gi-d">Sustitución de una palabra por otra de significado similar. Ej: "cuchara" por "tenedor".</div></div>
+      <div class="gi"><div class="gi-t">Circunloquio</div><div class="gi-d">Describir la función de una palabra que no se logra evocar. Ej: "para cortar papel" = tijeras.</div></div>
+      <div class="gi"><div class="gi-t">Agramatismo</div><div class="gi-d">Omisión de morfemas, artículos y preposiciones; dificultad para estructuras sintácticas complejas.</div></div>
+      <div class="gi"><div class="gi-t">EPC</div><div class="gi-d">Entrenamiento de Pares Comunicativos — intervención dirigida a los interlocutores de la persona con afasia.</div></div>
+      <div class="gi"><div class="gi-t">SCA™</div><div class="gi-d">Supported Conversation for Adults with Aphasia — enfoque de la Dra. Aura Kagan en Canadá (1998).</div></div>
+      <div class="gi"><div class="gi-t">CIF</div><div class="gi-d">Clasificación Internacional del Funcionamiento, la Discapacidad y la Salud (OMS, 2001).</div></div>
+      <div class="gi"><div class="gi-t">Perseveración</div><div class="gi-d">Repetición involuntaria de una respuesta, palabra o sonido previamente emitido.</div></div>
+      <div class="gi"><div class="gi-t">CAA</div><div class="gi-d">Comunicación Aumentativa y Alternativa — estrategias y herramientas de apoyo a la expresión.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-sec page" id="quiz-section">
+  <div class="quiz-inner">
+    <p class="eyebrow">Autoevaluación</p>
+    <h2 class="sec-title">Ponga a prueba sus conocimientos</h2>
+    <p class="sec-sub">Siete preguntas basadas en los contenidos de los módulos 1 y 2.</p>
+    <div class="qcard">
+      <div id="qMain">
+        <div class="qprog" id="qProg"></div>
+        <div class="qnum" id="qNum"></div>
+        <div class="qtxt" id="qTxt"></div>
+        <div class="qopts" id="qOpts"></div>
+        <div class="qfb" id="qFb"></div>
+        <div class="qnav">
+          <span class="qsc" id="qSc">0 correctas</span>
+          <button class="qbtn" id="qNext" onclick="nextQ()" disabled>Siguiente →</button>
+        </div>
+      </div>
+      <div class="sf" id="qFinal">
+        <div class="sfn" id="sfN"></div>
+        <div class="sfm" id="sfM"></div>
+        <button class="qbtn" onclick="resetQ()">Intentar de nuevo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-brand">ConectaAfasia</div>
+  <div class="ft-info">Yina Magally Quique Buitrago · Oscar Mauricio Aguilar Mejía<br>Adaptación cultural del CPT · Pontificia Universidad Javeriana, 2026</div>
+</footer>
+
+<script>
+function showPage(page) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  
+  // Show requested page(s)
+  if(page === 'home') {
+    document.getElementById('home-section').classList.add('active');
+  } else if(page === 'm0') {
+    document.getElementById('m0-section').classList.add('active');
+    document.getElementById('m0-cif').classList.add('active');
+  } else if(page === 'm1') {
+    document.getElementById('m1-section').classList.add('active');
+    document.getElementById('m1-conv').classList.add('active');
+  } else if(page === 'm2') {
+    document.getElementById('m2-section').classList.add('active');
+    document.getElementById('m2-strats').classList.add('active');
+  } else if(page === 'm3') {
+    document.getElementById('m3-section').classList.add('active');
+  } else if(page === 'm4') {
+    document.getElementById('m4-section').classList.add('active');
+  } else if(page === 'quiz') {
+    document.getElementById('quiz-section').classList.add('active');
+  } else if(page === 'glossary') {
+    document.getElementById('glossary-section').classList.add('active');
+  }
+  
+  // Scroll to top
+  window.scrollTo(0, 0);
+}
+
+function showMod(i, btn) {
+  document.querySelectorAll('.mod-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.mod-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('mp' + i).classList.add('active');
+  btn.classList.add('active');
+}
+function showConv(id, btn) {
+  document.querySelectorAll('.conv-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.spill').forEach(b => b.classList.remove('active'));
+  document.getElementById('cp' + id).classList.add('active');
+  btn.classList.add('active');
+}
+const qs = [
+  { q:"¿Cuál afirmación define mejor la afasia?", opts:["Dificultades en la articulación del habla por cambios en el control motor.","Un desorden del lenguaje que afecta la capacidad de comprender y/o producir mensajes, impactando habla, escritura o lectura.","Alteración en que solo la comprensión auditiva puede verse comprometida.","Condición en que factores emocionales influyen en la forma de comunicarse."], c:1, fb:"Correcto. La afasia es un desorden del lenguaje que afecta múltiples modalidades: habla, comprensión, lectura y escritura. No es un trastorno motor (disartria) ni exclusivamente emocional." },
+  { q:"El EPC se dirige principalmente a:", opts:["La persona con afasia mediante terapia directa del lenguaje.","Los interlocutores: familiares, cuidadores o profesionales de la salud.","Únicamente a los profesionales de la salud en UCI.","Las personas con afasia en fase aguda (primer mes)."], c:1, fb:"Correcto. El EPC es una intervención dirigida a personas distintas de la persona con afasia. El objetivo es mejorar la calidad de la interacción en la vida cotidiana." },
+  { q:"¿Cuál es la diferencia entre 'reconocer' y 'revelar' la competencia?", opts:["Reconocer implica pruebas estandarizadas; revelar implica entrenar la producción verbal.","Reconocer es identificar que la persona mantiene capacidades cognitivas; revelar es implementar apoyos para que esas capacidades se manifiesten.","Ambos conceptos son sinónimos en la literatura del EPC.","Reconocer son estrategias de entrada; revelar son estrategias de salida."], c:1, fb:"Correcto. Reconocer la competencia es asumir que la persona con afasia es intelectualmente capaz. Revelar es generar condiciones para que esa capacidad se haga visible." },
+  { q:"Un par escribe 'MÉDICO — 3PM' mientras habla. ¿Qué estrategia usa?", opts:["Verificación — confirma la comprensión del mensaje.","Estrategia de salida — facilita la expresión de la persona con afasia.","Estrategia visual de entrada — escritura de palabras clave para facilitar la comprensión.","Estrategia contextual — modifica el entorno físico."], c:2, fb:"Correcto. La escritura de palabras clave es una estrategia visual de entrada: apoya la comprensión al presentar visualmente los conceptos más importantes del mensaje." },
+  { q:"¿Qué matiz destaca McMahon-Morin et al. (2022)?", opts:["Los efectos solo aparecieron con profesionales, no con familiares.","No se observó ninguna mejora tras la intervención.","Las mejoras se observaron, pero algunos cambios no se mantuvieron a largo plazo.","Los efectos fueron idénticos en todas las medidas y se mantuvieron."], c:2, fb:"Correcto. McMahon-Morin et al. (2022) observaron mejoras en estrategias conversacionales en una díada francesa, pero no se mantuvieron tres meses después, señalando la necesidad de seguimiento." },
+  { q:"¿Qué nivel de evidencia presenta la guía canadiense para el EPC?", opts:["Principios de Buenas Prácticas (PBP), basados en consenso experto.","Evidencia de Nivel II, de ensayos clínicos aleatorizados.","Clase I, que indica intervención experimental.","Solidez A con Evidencia de Nivel I (revisiones sistemáticas o metaanálisis)."], c:3, fb:"Correcto. La guía canadiense reporta solidez A con Nivel I, el más alto disponible, proveniente de revisiones sistemáticas o metaanálisis de ensayos clínicos aleatorizados." },
+  { q:"¿Cuál ejemplifica mejor el reconocimiento implícito de la competencia?", opts:["Decir: 'Sé que sabes lo que quieres decir; tómate tu tiempo.'","Hablar con tono natural, abordar temas de adultos y tratar a la persona como interlocutor competente.","Usar pictogramas y dibujos para apoyar la comprensión.","Repetir y reformular cuando la persona no comprende."], c:1, fb:"Correcto. El reconocimiento implícito se manifiesta en comportamientos cotidianos: tono natural, temas apropiados para la edad y trato de igual a igual en la conversación." }
+];
+let cur=0, sc=0, ans=false;
+function renderQ() {
+  const q=qs[cur];
+  document.getElementById('qNum').textContent=`Pregunta ${cur+1} de ${qs.length}`;
+  document.getElementById('qTxt').textContent=q.q;
+  const ol=document.getElementById('qOpts'); ol.innerHTML='';
+  q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='qopt';b.textContent=o;b.onclick=()=>pick(i);ol.appendChild(b);});
+  const fb=document.getElementById('qFb');fb.className='qfb';fb.textContent='';
+  document.getElementById('qNext').disabled=true;
+  document.getElementById('qSc').textContent=`${sc} correcta${sc!==1?'s':''}`;
+  const p=document.getElementById('qProg');p.innerHTML='';
+  qs.forEach((_,i)=>{const d=document.createElement('div');d.className='qpd'+(i<cur?' done':i===cur?' cur':'');p.appendChild(d);});
+  ans=false;
+}
+function pick(i) {
+  if(ans)return;ans=true;
+  const q=qs[cur];
+  document.querySelectorAll('.qopt').forEach(b=>b.disabled=true);
+  document.querySelectorAll('.qopt')[i].classList.add(i===q.c?'ok':'bad');
+  document.querySelectorAll('.qopt')[q.c].classList.add('ok');
+  if(i===q.c)sc++;
+  const fb=document.getElementById('qFb');
+  fb.textContent=(i===q.c?'✓ ':'✗ ')+q.fb;
+  fb.className='qfb show '+(i===q.c?'ok':'bad');
+  document.getElementById('qNext').disabled=false;
+  document.getElementById('qSc').textContent=`${sc} correcta${sc!==1?'s':''}`;
+}
+function nextQ() {
+  cur++;
+  if(cur>=qs.length){
+    document.getElementById('qMain').style.display='none';
+    document.getElementById('qFinal').classList.add('show');
+    document.getElementById('sfN').textContent=`${sc}/${qs.length}`;
+    const p=sc/qs.length;
+    document.getElementById('sfM').textContent=p===1?'¡Dominio completo!':p>=0.7?'Muy bien. Revise los temas donde tuvo dificultades.':p>=0.5?'Buen comienzo. Revise los módulos 1 y 2.':'Revise los contenidos antes de continuar.';
+  } else { renderQ(); }
+}
+function resetQ(){cur=0;sc=0;ans=false;document.getElementById('qMain').style.display='block';document.getElementById('qFinal').classList.remove('show');renderQ();}
+renderQ();
+
+// Initialize: show home page on load
+document.addEventListener('DOMContentLoaded', function() {
+  showPage('home');
+});
+</script>
+</body>
+</html>
